@@ -2,6 +2,10 @@
 
 `cs_split_exposure_groups.py` creates one External particle result with
 updated `ctf/exp_group_id` values. It replaces existing groups globally by default.
+
+**The main purpose of this script is to split an input particle set by time - splitting by exposure index into groups with equal numbers of exposures, for the purpose of assessing time dependent variation in beam tilt and other aberrations.
+**
+
 Use `--subdivide-existing` to split each input group independently.
 Replacing multiple input groups emits a warning in the terminal and External
 job log.
