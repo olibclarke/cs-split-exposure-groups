@@ -31,7 +31,7 @@ python3 split_particle_exposure_groups.py P3 W2
 ```
 
 The chooser lists projects, workspaces, and compatible result groups. Enter source
-job UIDs directly. Use `--interactive` to complete a partially specified command.
+job UIDs directly. 
 
 ## Explicit CLI
 
