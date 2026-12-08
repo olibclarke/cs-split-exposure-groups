@@ -22,7 +22,7 @@ python3 -m pip install numpy 'cryosparc-tools>=5.0,<5.1'
 The script uses `~/instance_info.json` by default, or a path supplied with
 `--instance-info`. 
 
-## Guided setup
+## Guided setup (decision tree)
 
 ```bash
 python3 cs_split_exposure_groups.py
@@ -31,7 +31,7 @@ python3 cs_split_exposure_groups.py P3 W2
 ```
 
 The chooser lists projects, workspaces, and compatible result groups. Enter source
-job UIDs directly. 
+job UIDs directly. **Recommended mode.**
 
 ## Explicit CLI
 
