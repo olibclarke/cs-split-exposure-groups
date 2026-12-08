@@ -20,8 +20,7 @@ python3 -m pip install numpy 'cryosparc-tools>=5.0,<5.1'
 ```
 
 The script uses `~/instance_info.json` by default, or a path supplied with
-`--instance-info`. Keep the connection JSON private. The script only needs
-API access to CryoSPARC.
+`--instance-info`. 
 
 ## Guided setup
 
@@ -44,7 +43,7 @@ python3 split_particle_exposure_groups.py P3 W2 \
   --mode exposure-index -n 8 --dry-run
 ```
 
-Split each image-shift group into four blocks in exposure-index order:
+Split each existing (e.g. image-shift) group into four blocks in exposure-index order:
 
 ```bash
 python3 split_particle_exposure_groups.py P3 W2 \
