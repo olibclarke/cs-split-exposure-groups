@@ -1,6 +1,6 @@
 # Particle exposure-group splitting
 
-`split_particle_exposure_groups.py` creates one External particle result with
+`cs_split_exposure_groups.py` creates one External particle result with
 updated `ctf/exp_group_id` values. It replaces existing groups globally by default.
 Use `--subdivide-existing` to split each input group independently.
 Replacing multiple input groups emits a warning in the terminal and External
@@ -25,9 +25,9 @@ The script uses `~/instance_info.json` by default, or a path supplied with
 ## Guided setup
 
 ```bash
-python3 split_particle_exposure_groups.py
+python3 cs_split_exposure_groups.py
 # Or start with the project and workspace:
-python3 split_particle_exposure_groups.py P3 W2
+python3 cs_split_exposure_groups.py P3 W2
 ```
 
 The chooser lists projects, workspaces, and compatible result groups. Enter source
@@ -38,7 +38,7 @@ job UIDs directly.
 Contiguous blocks in exposure-index order:
 
 ```bash
-python3 split_particle_exposure_groups.py P3 W2 \
+python3 cs_split_exposure_groups.py P3 W2 \
   --particles-job J42 --particles-group particles \
   --mode exposure-index -n 8 --dry-run
 ```
@@ -46,7 +46,7 @@ python3 split_particle_exposure_groups.py P3 W2 \
 Split each existing (e.g. image-shift) group into four blocks in exposure-index order:
 
 ```bash
-python3 split_particle_exposure_groups.py P3 W2 \
+python3 cs_split_exposure_groups.py P3 W2 \
   --particles-job J42 --mode exposure-index \
   --subdivide-existing -n 4 --dry-run
 ```
@@ -69,7 +69,7 @@ Use a specific exposure result and retain any unmatched particles in an extra
 group:
 
 ```bash
-python3 split_particle_exposure_groups.py P3 W2 \
+python3 cs_split_exposure_groups.py P3 W2 \
   --particles-job J42 --mode exposure-index -n 50 \
   --micrographs-job J20 --micrographs-group exposures \
   --unmatched-micrographs separate --dry-run
@@ -83,20 +83,20 @@ job title. Group names are auto-selected only when unambiguous.
 
 ```bash
 # Eight bins of the input refinement scale
-python3 split_particle_exposure_groups.py P3 W2 \
+python3 cs_split_exposure_groups.py P3 W2 \
   --particles-job J42 --mode alpha -n 8 --dry-run
 
 # Three bins of median particle alpha per micrograph
-python3 split_particle_exposure_groups.py P3 W2 \
+python3 cs_split_exposure_groups.py P3 W2 \
   --particles-job J42 --mode micrograph-alpha -n 3 --dry-run
 
 # Three bins of the Relative Ice Thickness score from Patch CTF Estimation
-python3 split_particle_exposure_groups.py P3 W2 \
+python3 cs_split_exposure_groups.py P3 W2 \
   --particles-job J42 --mode ice-thickness -n 3 \
   --micrographs-job J20 --micrographs-group exposures --dry-run
 
 # Approximately ten detector regions
-python3 split_particle_exposure_groups.py P3 W2 \
+python3 cs_split_exposure_groups.py P3 W2 \
   --particles-job J42 --mode detector-position -n 10 --dry-run
 ```
 
@@ -175,11 +175,3 @@ uploads the complete CTF slot with updated group IDs, and passes through the
 other particle slots. After finalization, the script reloads the result and
 verifies the assigned IDs and every preserved field by particle UID.
 
-## Local checks
-
-```bash
-python3 -B -m unittest -v test_split_particle_exposure_groups.py
-```
-
-These tests exercise metadata assignment and mock the API workflow. A live
-CryoSPARC run is still needed to validate your installation's server behavior.
